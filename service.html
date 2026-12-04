@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BrewBuddy</title>
+
+<style>
+
+/* RESET */
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  font-family: Arial, sans-serif;
+  background: green;
+}
+
+/* HEADER */
+
+header{
+  text-align:center;
+  padding:1rem;
+}
+
+h1{
+  color:#2c3e50;
+  margin-bottom:10px;
+}
+
+/* NAVBAR */
+
+nav{
+  background:#90EE90;
+}
+
+nav ul{
+  list-style:none;
+  display:flex;
+  justify-content:center;
+  gap:2rem;
+  padding:1rem;
+  flex-wrap:wrap;
+}
+
+nav a{
+  text-decoration:none;
+  color:white;
+  font-weight:bold;
+}
+
+nav a:hover{
+  color:#ffcc00;
+}
+
+/* GRID LAYOUT */
+
+.product-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:2rem;
+  padding:2rem;
+}
+
+/* COMPONENT CARD */
+
+.product-card{
+  background:white;
+  border-radius:12px;
+  box-shadow:0 4px 10px rgba(0,0,0,0.2);
+  overflow:hidden;
+  transition:transform .3s;
+}
+
+.product-card:hover{
+  transform:translateY(-5px);
+}
+
+.product-card img{
+  width:100%;
+  height:200px;
+  object-fit:cover;
+}
+
+.product-info{
+  padding:1rem;
+}
+
+.price{
+  font-weight:bold;
+  color:#2c3e50;
+}
+
+/* SECTION */
+
+section{
+  padding:2rem;
+  text-align:center;
+  background:white;
+  margin:2rem;
+  border-radius:10px;
+}
+
+/* FOOTER */
+
+footer{
+  background:#D3D3D3;
+  color:green;
+  text-align:center;
+  padding:1rem;
+  margin-top:2rem;
+}
+
+/* MOBILE */
+
+@media (max-width:640px){
+
+nav ul{
+  flex-direction:column;
+}
+
+}
+
+/* TABLET */
+
+@media (min-width:641px) and (max-width:1024px){
+
+.product-grid{
+  grid-template-columns:repeat(2,1fr);
+}
+
+}
+
+/* DESKTOP */
+
+@media (min-width:1025px){
+
+.product-grid{
+  grid-template-columns:repeat(3,1fr);
+}
+
+}
+
+</style>
+</head>
+
+
+<body>
+
+<header>
+<h1>BrewBuddy Services</h1>
+</header>
+
+<nav>
+<ul>
+<li><a href="startpage.html">Start Page</a></li>
+<li><a href="service.html">Service</a></li>
+<li><a href="infusergallery.html">Infuser Gallery</a></li>
+<li><a href="contacts.html">Contacts</a></li>
+<li><a href="about.html">About</a></li>
+<li><a href="review.html">Review</a></li>
+</ul>
+</nav>
+
+<!-- GRID CONTAINER -->
+<main class="product-grid" id="productGrid"></main>
+
+
+<section>
+<h2>Infuser</h2>
+
+<p><strong>Mission Statement</strong></p>
+
+<p>
+Our goal at BrewBuddy is to enhance every tea experience by offering
+exquisitely crafted, environmentally responsible tea infusers that
+combine style and functionality. One steep at a time, we are dedicated
+to sustainability, well-being, and the joy of a perfect cup of tea.
+</p>
+
+</section>
+
+
+<footer>
+<p>Copyright (c) 2025 Silas Iribhogbe — All Rights Reserved</p>
+</footer>
+
+
+<script>
+
+/* DYNAMIC COMPONENT DATA */
+
+const products = [
+{
+name:"Finum Stainless Steel Mesh Brewing Basket",
+price:"$36.99",
+description:[
+"Food grade stainless steel",
+"Extra fine mesh for thorough filtration"
+],
+image:"images/brewpic1.jpg"
+},
+
+{
+name:"Hiware Glass Teapot",
+price:"$59.99",
+description:[
+"Lid keeps tea hot",
+"Doubles as a coaster"
+],
+image:"images/brewpic1.jpg"
+}
+];
+
+
+/* COMPONENT RENDER FUNCTION */
+
+const grid = document.getElementById("productGrid");
+
+products.forEach(product => {
+
+const card = document.createElement("div");
+card.className = "product-card";
+
+card.innerHTML = `
+<div class="image-container">
+  <img src="${product.image}" alt="${product.name}">
+</div>
+<div class="product-info">
+<p class="price">${product.price}</p>
+<h3>${product.name}</h3>
+<p>${product.description.join("<br>")}</p>
+</div>
+`;
+
+grid.appendChild(card);
+
+});
+
+</script>
+
+
+</body>
+</html>
