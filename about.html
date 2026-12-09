@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1f4d3a">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <title>Our story — BrewBuddy</title>
+  <meta name="description" content="BrewBuddy makes exquisitely crafted, environmentally responsible tea infusers that combine style and function.">
+  <link rel="canonical" href="https://www.silaseromosele.com/about.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="BrewBuddy">
+  <meta property="og:title" content="Our story — BrewBuddy">
+  <meta property="og:description" content="Brewing joy, one steep at a time.">
+  <meta property="og:url" content="https://www.silaseromosele.com/about.html">
+  <meta property="og:image" content="https://www.silaseromosele.com/images/tetsubinkettle-tetsubin-style%20Tea%20strainer.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="about">
+  <div id="site-header"></div>
+
+  <main id="main">
+    <section class="section">
+      <div class="wrap split">
+        <div class="reveal">
+          <span class="eyebrow">Our story</span>
+          <h1>Brewing joy, one steep at a time.</h1>
+          <p class="lede muted" style="font-size:1.1rem">Our goal at BrewBuddy is to enhance every tea experience by offering exquisitely crafted, environmentally responsible tea infusers that combine flair and utility.</p>
+          <p>One steep at a time, we're dedicated to advancing sustainability, well-being, and the delight of a great cup. Every product is tested in our own kitchen — by people who drink far too much tea — before it reaches yours.</p>
+          <a class="btn btn-primary" href="shop.html">Shop the collection</a>
+        </div>
+        <div class="reveal" id="aboutArt" style="border-radius:var(--r-lg);overflow:hidden;aspect-ratio:1"></div>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="wrap">
+        <div class="section-head"><div><span class="eyebrow">What we stand for</span><h2>Our values</h2></div></div>
+        <div class="values">
+          <div class="feature reveal"><div class="ico">🌿</div><h3>Sustainability</h3><p>Lifetime-use stainless steel, glass and bamboo. Plastic-free, recyclable packaging on every order.</p></div>
+          <div class="feature reveal"><div class="ico">✨</div><h3>Craft & design</h3><p>Pieces that look as good on your counter as they perform in your cup.</p></div>
+          <div class="feature reveal"><div class="ico">💚</div><h3>Well-being</h3><p>Tea is a pause. We make tools that make that pause a little more delightful.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="quote-band reveal">
+          <blockquote>“At last — no more soggy tea bags! This is a game changer.”</blockquote>
+          <p>— One of 12,000+ happy BrewBuddy customers</p>
+          <a class="btn btn-light" href="review.html">Read more reviews</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/layout.js"></script>
+  <script>
+    BB.page = function () { BB.$("#aboutArt").innerHTML = BB.art(BB.getProduct("tetsubin-strainer"), 0, 0); };
+  </script>
+</body>
+</html>

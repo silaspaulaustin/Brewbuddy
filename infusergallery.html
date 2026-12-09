@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1f4d3a">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <title>Infuser gallery — BrewBuddy</title>
+  <link rel="canonical" href="https://www.silaseromosele.com/infusergallery.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="BrewBuddy">
+  <meta property="og:title" content="Infuser gallery — BrewBuddy">
+  <meta property="og:url" content="https://www.silaseromosele.com/infusergallery.html">
+  <meta property="og:image" content="https://www.silaseromosele.com/images/steel%20strainer%20-%20press%20iron%20infuser.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="gallery">
+  <div id="site-header"></div>
+
+  <main id="main" class="wrap" style="padding-bottom:72px">
+    <div class="page-head">
+      <div class="crumbs"><a href="index.html">Home</a> / Gallery</div>
+      <h1>Infuser gallery</h1>
+      <p class="muted">Every colour, every angle. Hover (or tap) a picture to shop it.</p>
+    </div>
+    <div class="masonry" id="masonry"></div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/layout.js"></script>
+  <script>
+    BB.page = function () {
+      // Each product's photo plus a close-up, interleaved so the wall looks curated rather than grouped
+      const tiles = [];
+      BB.products.forEach((p) => tiles.push({ p, ci: 0, a: 0 }));
+      BB.products.slice().reverse().forEach((p) => tiles.push({ p, ci: 0, a: p.photo ? 1 : 2 }));
+      BB.$("#masonry").innerHTML = tiles.map(({ p, ci, a }, i) => {
+        const tall = i % 3 === 0;
+        return `<figure class="reveal" tabindex="0" style="aspect-ratio:${tall ? "4/5" : "1"}">${BB.art(p, ci, a)}
+          <figcaption><span><strong>${BB.esc(p.short)}</strong><br><span class="small">${a === 1 ? "Close-up" : BB.esc(BB.categoryName(p.category))} · ${BB.money(p.price)}</span></span>
+          <a href="product.html?id=${p.id}&c=${ci}">Shop →</a></figcaption></figure>`;
+      }).join("");
+    };
+  </script>
+</body>
+</html>

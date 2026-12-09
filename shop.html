@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1f4d3a">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <title>Shop all — BrewBuddy</title>
+  <meta name="description" content="Shop BrewBuddy mesh infusers, cast-iron tea presses, brass infusers and the Clear View Electric Kettle.">
+  <link rel="canonical" href="https://www.silaseromosele.com/shop.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="BrewBuddy">
+  <meta property="og:title" content="Shop all — BrewBuddy">
+  <meta property="og:description" content="Mesh infusers, cast-iron presses and kettles, made to brew loose-leaf tea beautifully.">
+  <meta property="og:url" content="https://www.silaseromosele.com/shop.html">
+  <meta property="og:image" content="https://www.silaseromosele.com/images/trail-tumbler-Drop%20in%20basket.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="shop">
+  <div id="site-header"></div>
+
+  <main id="main" class="wrap">
+    <div class="page-head">
+      <div class="crumbs"><a href="index.html">Home</a> / <span id="crumbCat">Shop</span></div>
+      <h1 id="shopTitle">Shop all</h1>
+      <p class="muted">Mesh infusers, cast-iron presses and kettles, made to brew loose-leaf tea beautifully.</p>
+    </div>
+
+    <div class="shop-layout">
+      <aside class="filters" id="filters" aria-label="Filters">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <h3 style="margin:0">Filters</h3>
+          <button class="link-btn" id="clearFilters" type="button">Clear all</button>
+        </div>
+        <div class="filter-group">
+          <h4>Category</h4>
+          <div class="chip-list" id="catChips"></div>
+        </div>
+        <div class="filter-group">
+          <h4>Max price</h4>
+          <input type="range" id="priceRange" min="10" max="90" step="1" aria-label="Maximum price">
+          <div class="range-row"><span>$10</span><strong id="priceOut"></strong></div>
+        </div>
+        <div class="filter-group">
+          <h4>Rating</h4>
+          <label class="check"><input type="radio" name="rating" value="0" checked> Any rating</label>
+          <label class="check"><input type="radio" name="rating" value="4.5"> 4.5★ & up</label>
+          <label class="check"><input type="radio" name="rating" value="4"> 4★ & up</label>
+        </div>
+        <div class="filter-group">
+          <h4>Availability</h4>
+          <label class="check"><input type="checkbox" id="onSale"> On sale</label>
+          <label class="check"><input type="checkbox" id="inStock"> Ships today (10+ in stock)</label>
+        </div>
+        <button class="btn btn-primary btn-block filter-toggle" id="applyFilters" type="button">Show results</button>
+      </aside>
+
+      <section aria-label="Products">
+        <div class="shop-toolbar">
+          <div class="search-field">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <label class="sr-only" for="q">Search the catalog</label>
+            <input id="q" type="search" placeholder="Search the catalog…">
+          </div>
+          <button class="btn btn-ghost btn-sm filter-toggle" id="openFilters" type="button">Filters</button>
+          <span class="result-count" id="count" aria-live="polite"></span>
+          <label class="sr-only" for="sort">Sort by</label>
+          <select class="select" id="sort">
+            <option value="featured">Featured</option>
+            <option value="rating">Top rated</option>
+            <option value="price-asc">Price: low to high</option>
+            <option value="price-desc">Price: high to low</option>
+            <option value="new">Newest</option>
+          </select>
+        </div>
+        <div class="product-grid" id="grid"></div>
+      </section>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/shop.js"></script>
+</body>
+</html>

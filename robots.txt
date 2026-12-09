@@ -1,0 +1,8 @@
+# Allow everything except pages that are personal to each visitor or internal.
+User-agent: *
+Disallow: /cart.html
+Disallow: /checkout.html
+Disallow: /wishlist.html
+Disallow: /drawings.html
+
+Sitemap: https://www.silaseromosele.com/sitemap.xml

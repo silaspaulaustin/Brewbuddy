@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1f4d3a">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <title>Saved items — BrewBuddy</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="wishlist">
+  <div id="site-header"></div>
+
+  <main id="main" class="wrap" style="padding-bottom:72px">
+    <div class="page-head">
+      <div class="crumbs"><a href="index.html">Home</a> / Saved items</div>
+      <div class="section-head" style="margin:0">
+        <div><h1 style="margin:0">Saved items</h1><p class="muted" id="wishSub" style="margin:6px 0 0"></p></div>
+        <button class="btn btn-primary" id="addAll" hidden>Add all to cart</button>
+      </div>
+    </div>
+    <div id="wishRoot"></div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/layout.js"></script>
+  <script>
+    BB.page = function () {
+      const $ = BB.$;
+      function draw() {
+        const ids = BB.wishlist.ids();
+        $("#addAll").hidden = ids.length < 2;
+        $("#wishSub").textContent = ids.length
+          ? `${ids.length} item${ids.length === 1 ? "" : "s"} saved on this device`
+          : "Tap the heart on any product to save it for later.";
+        $("#wishRoot").innerHTML = ids.length
+          ? `<div class="product-grid">${ids.map((id) => BB.productCard(BB.getProduct(id))).join("")}</div>`
+          : `<div class="panel empty-state">${BB.emptyCup}<h2>Nothing saved yet</h2><p>Found something you love? Tap the ♡ to keep it here.</p><a class="btn btn-primary" href="shop.html">Browse the shop</a></div>`;
+        BB.reveal($("#wishRoot"));
+      }
+      $("#addAll").addEventListener("click", () => {
+        const ids = BB.wishlist.ids();
+        ids.forEach((id) => BB.cart.add(id, 0, 1));
+        BB.toast(`Added ${ids.length} items to your cart`);
+        BB.openCart();
+      });
+      window.addEventListener("bb:wish", draw);
+      draw();
+    };
+  </script>
+</body>
+</html>

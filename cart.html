@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1f4d3a">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <title>Your cart — BrewBuddy</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="cart">
+  <div id="site-header"></div>
+
+  <main id="main" class="wrap">
+    <div class="page-head">
+      <div class="crumbs"><a href="index.html">Home</a> / Cart</div>
+      <h1>Your cart</h1>
+    </div>
+    <div id="cartRoot"></div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/layout.js"></script>
+  <script>
+    BB.page = function () {
+      const $ = BB.$;
+      const root = $("#cartRoot");
+
+      function draw() {
+        const items = BB.cart.items();
+        if (!items.length) {
+          root.innerHTML = `<div class="panel empty-state" style="margin-bottom:72px">${BB.emptyCup}<h2>Your cart is empty</h2><p>Good tea is waiting. Explore our infusers, presses and kettles.</p><a class="btn btn-primary" href="shop.html">Continue shopping</a></div>`;
+          return;
+        }
+        const t = BB.cart.totals();
+        const promo = BB.cart.promo();
+        root.innerHTML = `
+        <div class="cart-layout">
+          <div>
+            <div class="panel">${BB.shipMeter(t)}</div>
+            <div class="panel cart-table" id="lines">${items.map((i) => BB.lineItem(i, { full: true })).join("")}</div>
+            <p style="margin-top:16px"><a href="shop.html">← Continue shopping</a></p>
+          </div>
+          <aside class="panel summary" aria-label="Order summary">
+            <h2 style="font-size:1.35rem">Order summary</h2>
+            <div class="sum-row"><span>Subtotal</span><span>${BB.money(t.subtotal)}</span></div>
+            ${BB.bundleRow(t)}
+            ${t.discount ? `<div class="sum-row"><span>Discount <span class="tag">${t.code}</span></span><span class="discount">−${BB.money(t.discount)}</span></div>` : ""}
+            <div class="sum-row"><span>Shipping</span><span>${t.ship === 0 ? "<strong style='color:var(--ok)'>Free</strong>" : BB.money(t.ship)}</span></div>
+            <div class="sum-row"><span>Estimated tax</span><span>${BB.money(t.tax)}</span></div>
+            <div class="sum-row total"><span>Total</span><span>${BB.money(t.total)}</span></div>
+            ${BB.bundleHint()}
+            <form class="promo-form" id="promoForm">
+              <label class="sr-only" for="promo">Promo code</label>
+              <input id="promo" placeholder="Promo code" value="${promo ? BB.esc(promo) : ""}" autocomplete="off">
+              <button class="btn btn-ghost btn-sm" type="submit">${promo ? "Update" : "Apply"}</button>
+            </form>
+            <p class="small" id="promoMsg" aria-live="polite" style="margin:-6px 0 12px">${promo ? `✓ ${BB.esc(BB.rules.promos[promo].label)} <button class="link-btn" id="rmPromo" type="button">Remove</button>` : `<span class="muted">Try BREW10 for 10% off</span>`}</p>
+            <a class="btn btn-primary btn-block btn-lg" href="checkout.html">${BB.icon("lock")} Secure checkout</a>
+            <div class="trust">${BB.icon("shield")} Encrypted checkout · 30-day returns</div>
+            <div class="pay-logos"><span>VISA</span><span>MASTERCARD</span><span>AMEX</span><span>DISCOVER</span></div>
+          </aside>
+        </div>`;
+        BB.bindLineItems($("#lines"));
+        $("#promoForm").addEventListener("submit", (e) => {
+          e.preventDefault();
+          const r = BB.cart.setPromo($("#promo").value);
+          if (!r.ok) { $("#promoMsg").innerHTML = `<span style="color:var(--danger)">${BB.esc(r.msg)}</span>`; return; }
+          draw();
+          if (r.msg) BB.toast(`Code applied: ${BB.esc(r.msg)}`);
+        });
+        const rm = $("#rmPromo");
+        if (rm) rm.addEventListener("click", () => { BB.cart.setPromo(""); draw(); });
+      }
+
+      window.addEventListener("bb:cart", draw);
+      draw();
+    };
+  </script>
+</body>
+</html>

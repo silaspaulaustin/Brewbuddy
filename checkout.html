@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1f4d3a">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta name="referrer" content="no-referrer">
+  <title>Secure checkout — BrewBuddy</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="checkout">
+  <div id="site-header"></div>
+
+  <main id="main" class="wrap">
+    <div id="checkoutRoot">
+      <div class="page-head" style="padding-bottom:0">
+        <div class="crumbs"><a href="cart.html">Cart</a> / Checkout</div>
+        <h1 style="display:flex;align-items:center;gap:12px">Secure checkout <svg class="icon" viewBox="0 0 24 24" style="width:28px;height:28px;color:var(--leaf-2)" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></h1>
+        <ol class="steps" id="steps" aria-label="Checkout progress">
+          <li data-s="0"><span>Information</span></li>
+          <li data-s="1"><span>Delivery</span></li>
+          <li data-s="2"><span>Payment</span></li>
+          <li data-s="3"><span>Review</span></li>
+        </ol>
+      </div>
+
+      <div class="checkout-layout">
+        <form id="checkoutForm" novalidate autocomplete="on">
+          <!-- STEP 1 -->
+          <section class="panel step-panel" data-step="0" aria-labelledby="h0">
+            <h2 id="h0">Contact & shipping</h2>
+            <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" inputmode="email" required><span class="hint">Your receipt and tracking link go here.</span><div class="err"></div></div>
+            <div class="row-2">
+              <div class="field"><label for="fname">First name</label><input id="fname" name="fname" autocomplete="given-name" required><div class="err"></div></div>
+              <div class="field"><label for="lname">Last name</label><input id="lname" name="lname" autocomplete="family-name" required><div class="err"></div></div>
+            </div>
+            <div class="field"><label for="address">Street address</label><input id="address" name="address" autocomplete="street-address" required><div class="err"></div></div>
+            <div class="row-3 keep">
+              <div class="field"><label for="city">City</label><input id="city" name="city" autocomplete="address-level2" required><div class="err"></div></div>
+              <div class="field"><label for="state">State / Province</label><input id="state" name="state" autocomplete="address-level1" required><div class="err"></div></div>
+              <div class="field"><label for="zip">ZIP / Postal</label><input id="zip" name="zip" autocomplete="postal-code" required><div class="err"></div></div>
+            </div>
+            <div class="row-2">
+              <div class="field"><label for="country">Country</label>
+                <select id="country" name="country" autocomplete="country" required><option value="US">United States</option><option value="CA">Canada</option></select>
+                <span class="hint">We currently ship to the US and Canada.</span><div class="err"></div></div>
+              <div class="field"><label for="phone">Phone <span class="muted">(optional)</span></label><input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel"><span class="hint">For delivery updates only.</span><div class="err"></div></div>
+            </div>
+            <label class="check"><input type="checkbox" id="remember" checked> Remember my shipping details on this device</label>
+            <div class="step-nav"><a class="btn btn-ghost" href="cart.html">← Back to cart</a><button class="btn btn-primary" type="button" data-next>Continue to delivery</button></div>
+          </section>
+
+          <!-- STEP 2 -->
+          <section class="panel step-panel" data-step="1" aria-labelledby="h1">
+            <h2 id="h1">Delivery method</h2>
+            <div class="ship-opts" id="shipOpts"></div>
+
+            <h3 style="margin:24px 0 10px;font-size:1.1rem">Sending it as a gift? 🎁</h3>
+            <label class="ship-opt"><input type="checkbox" id="giftWrap">
+              <span class="grow"><strong>Gift wrap</strong><span class="small muted">Recycled kraft paper, twine and a dried tea-leaf sprig</span></span>
+              <strong id="giftWrapPrice"></strong></label>
+            <label class="check" style="margin-top:10px"><input type="checkbox" id="giftHide"> Leave prices off the packing slip</label>
+            <div class="field" style="margin-top:12px"><label for="giftMsg">Gift message <span class="muted">(optional)</span></label>
+              <textarea id="giftMsg" maxlength="200" style="min-height:80px" placeholder="Happy steeping! Love, …"></textarea>
+              <span class="hint" id="giftCount">0 / 200 · printed on a card inside the box</span></div>
+            <div class="step-nav"><button class="btn btn-ghost" type="button" data-prev>← Back</button><button class="btn btn-primary" type="button" data-next>Continue to payment</button></div>
+          </section>
+
+          <!-- STEP 3 -->
+          <section class="panel step-panel" data-step="2" aria-labelledby="h2">
+            <h2 id="h2">Payment</h2>
+            <div class="secure-note"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6l-8-3z"/><path d="m9 12 2 2 4-4"/></svg>
+              <div><strong>Your payment is protected.</strong> Card details are validated in your browser and are never saved. Only the card type and last 4 digits appear on your receipt.</div></div>
+            <div class="card-preview" aria-hidden="true">
+              <span class="brandname" id="pvBrand">CARD</span>
+              <div class="chip-ic"></div>
+              <div class="num" id="pvNum">•••• •••• •••• ••••</div>
+              <div class="meta"><span id="pvName">Your name</span><span id="pvExp">MM/YY</span></div>
+            </div>
+            <div class="field"><label for="ccname">Name on card</label><input id="ccname" name="ccname" autocomplete="cc-name" required><div class="err"></div></div>
+            <div class="field"><label for="ccnum">Card number</label>
+              <div class="input-icon"><input id="ccnum" name="ccnum" autocomplete="cc-number" inputmode="numeric" placeholder="1234 5678 9012 3456" maxlength="23" required><span class="brand-badge" id="ccBrand" hidden></span></div>
+              <span class="hint">Demo store: use 4242 4242 4242 4242. 4000 0000 0000 0002 shows a declined card.</span><div class="err"></div></div>
+            <div class="row-2">
+              <div class="field"><label for="ccexp">Expiry (MM/YY)</label><input id="ccexp" name="ccexp" autocomplete="cc-exp" inputmode="numeric" placeholder="MM/YY" maxlength="5" required><div class="err"></div></div>
+              <div class="field"><label for="cccvc">Security code</label><input id="cccvc" name="cccvc" autocomplete="cc-csc" inputmode="numeric" placeholder="CVC" maxlength="4" type="password" required><div class="err"></div></div>
+            </div>
+            <label class="check"><input type="checkbox" id="billSame" checked> Billing address same as shipping</label>
+            <div id="billZipWrap" hidden><div class="field" style="margin-top:12px"><label for="billzip">Billing ZIP / Postal code</label><input id="billzip" autocomplete="billing postal-code"><div class="err"></div></div></div>
+            <div class="step-nav"><button class="btn btn-ghost" type="button" data-prev>← Back</button><button class="btn btn-primary" type="button" data-next>Review order</button></div>
+          </section>
+
+          <!-- STEP 4 -->
+          <section class="panel step-panel" data-step="3" aria-labelledby="h3">
+            <h2 id="h3">Review & place order</h2>
+            <dl class="review-block" id="reviewBlock"></dl>
+            <div class="cart-table" id="reviewItems" style="margin-top:16px"></div>
+            <label class="check" style="margin-top:12px"><input type="checkbox" id="terms"> I agree to the terms of sale and 30-day return policy.</label>
+            <div class="field" style="margin:0"><div class="err" id="termsErr"></div></div>
+            <div class="err" id="payErr" role="alert" style="display:block;color:var(--danger);margin-top:8px"></div>
+            <div class="step-nav"><button class="btn btn-ghost" type="button" data-prev>← Back</button><button class="btn btn-primary btn-lg" type="submit" id="placeBtn">Place order</button></div>
+          </section>
+        </form>
+
+        <aside class="panel summary" aria-label="Order summary" id="summary"></aside>
+      </div>
+    </div>
+  </main>
+
+  <div class="processing" id="processing" role="status" aria-live="assertive">
+    <div><div class="spinner"></div><h3>Processing your payment securely…</h3><p class="muted">Please don't close this window.</p></div>
+  </div>
+
+  <div id="site-footer"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/checkout.js"></script>
+</body>
+</html>

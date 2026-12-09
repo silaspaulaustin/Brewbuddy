@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="BrewBuddy — beautifully crafted tea infusers, cast-iron presses and kettles for loose-leaf tea.">
+  <meta name="theme-color" content="#1f4d3a">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta name="google-site-verification" content="yT4SJapKswRNqXTAHc0oI7m0uf9pYT0-vaInsg3hNww">
+  <title>BrewBuddy — Tea infusers for the perfect cup</title>
+  <link rel="canonical" href="https://www.silaseromosele.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="BrewBuddy">
+  <meta property="og:title" content="BrewBuddy — Tea infusers for the perfect cup">
+  <meta property="og:description" content="Beautifully crafted tea infusers, cast-iron presses and kettles for loose-leaf tea.">
+  <meta property="og:url" content="https://www.silaseromosele.com/">
+  <meta property="og:image" content="https://www.silaseromosele.com/images/hiware%20teapot-%20clear%20view%20electric%20kettle.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="home">
+  <div id="site-header"></div>
+
+  <main id="main">
+    <section class="hero">
+      <div class="wrap hero-inner">
+        <div>
+          <span class="eyebrow">Loose-leaf, made lovely</span>
+          <h1>The perfect cup, <em>one steep</em> at a time.</h1>
+          <p class="lede">Exquisitely crafted, environmentally responsible infusers, presses and kettles that combine style and function, so every brew tastes the way it should.</p>
+          <div class="hero-cta">
+            <a class="btn btn-primary btn-lg" href="shop.html">Shop the collection</a>
+            <a class="btn btn-ghost btn-lg" href="product.html?id=drop-in-basket">Our best all-rounder →</a>
+          </div>
+          <div class="hero-stats">
+            <div><strong id="statRating">4.7★</strong>average rating</div>
+            <div><strong>12k+</strong>happy brewers</div>
+            <div><strong>2-yr</strong>warranty</div>
+          </div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="blob"></div>
+          <div class="art" id="heroArt"></div>
+          <div class="float-card a"><span id="heroRev"></span></div>
+          <div class="float-card b">🚚 <span><strong>Free shipping</strong><br><span class="small muted">when you buy 2</span></span></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="marquee" aria-hidden="true"><div class="marquee-track" id="marquee"></div></div>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <div><span class="eyebrow">Shop by category</span><h2>Find your brewing style</h2></div>
+          <a class="btn btn-ghost" href="shop.html">View all products</a>
+        </div>
+        <div class="cat-tiles" id="catTiles"></div>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="wrap">
+        <div class="section-head">
+          <div><span class="eyebrow">Customer favourites</span><h2>Best sellers</h2></div>
+          <p class="muted">Loved by tea people everywhere. Every piece is tested in our kitchen before it reaches yours.</p>
+        </div>
+        <div class="product-grid" id="featured"></div>
+      </div>
+    </section>
+
+    <section class="section" id="recentSec" hidden>
+      <div class="wrap">
+        <div class="section-head"><div><span class="eyebrow">Pick up where you left off</span><h2>Recently viewed</h2></div></div>
+        <div class="product-grid" id="recent"></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap features" id="features"></div>
+    </section>
+
+    <section class="section" style="padding-top:0">
+      <div class="wrap">
+        <div class="quote-band reveal">
+          <blockquote>“Our goal is to enhance every tea experience — with infusers that are beautiful, sustainable, and a joy to use.”</blockquote>
+          <p>— The BrewBuddy mission</p>
+          <div class="hero-cta" style="justify-content:center;margin:18px 0 0">
+            <a class="btn btn-light" href="brew.html">⏱ Try the Brew Timer</a>
+            <a class="btn btn-ghost" style="color:#fff;border-color:rgba(255,255,255,.35)" href="about.html">Read our story</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/layout.js"></script>
+  <script>
+    BB.page = function () {
+      const $ = BB.$;
+      const hero = BB.getProduct("clear-view-kettle");
+      $("#heroArt").innerHTML = BB.art(hero, 0, 0).replace('class="art"', 'class="art" style="background:none"').replace(/<rect width="400" height="400"[^>]*\/>/, "");
+      const all = BB.reviews.stats();
+      $("#statRating").textContent = all.avg.toFixed(1) + "★";
+      $("#heroRev").innerHTML = BB.stars(5, 13) + ' <span><strong>“Never tasted better”</strong></span>';
+
+      const quotes = BB.reviews.all().filter((r) => r.rating === 5).slice(0, 10);
+      const q = quotes.map((r) => `<span class="marquee-item">${BB.stars(5, 13)} “${BB.esc(r.body)}” <span class="muted small">— ${BB.esc(r.name)}</span></span>`).join("");
+      $("#marquee").innerHTML = q + q;
+
+      $("#catTiles").innerHTML = BB.categories.map((c) => {
+        const p = BB.products.find((x) => x.category === c.id);
+        const n = BB.products.filter((x) => x.category === c.id).length;
+        return `<a class="cat-tile reveal" href="shop.html?cat=${c.id}">${BB.art(p, 0, 0)}<div><h3>${c.name}</h3><span>${c.blurb} · ${n} item${n > 1 ? "s" : ""}</span></div></a>`;
+      }).join("");
+
+      const ranked = BB.products.slice().sort((a, b) => BB.reviews.stats(b.id).count - BB.reviews.stats(a.id).count).slice(0, 4);
+      $("#featured").innerHTML = ranked.map(BB.productCard).join("");
+
+      const seen = BB.recent.ids().slice(0, 4);
+      if (seen.length) {
+        $("#recentSec").hidden = false;
+        $("#recent").innerHTML = seen.map((id) => BB.productCard(BB.getProduct(id))).join("");
+      }
+
+      const f = [
+        ["truck", "Free shipping on 2+", "Buy any two items and shipping is on us."],
+        ["leaf", "Eco-conscious", "Plastic-free packaging and lifetime-use materials."],
+        ["shield", "Secure checkout", "Encrypted payments. We never store card numbers."],
+        ["return", "30-day returns", "Not in love? Send it back, no questions asked."]
+      ];
+      $("#features").innerHTML = f.map(([i, h, p]) => `<div class="feature reveal"><div class="ico">${BB.icon(i)}</div><h3>${h}</h3><p>${p}</p></div>`).join("");
+    };
+  </script>
+</body>
+</html>

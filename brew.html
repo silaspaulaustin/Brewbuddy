@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1f4d3a">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta name="description" content="Free tea brew timer: the right water temperature, leaf amount and steep time for green, black, oolong, white, herbal and more.">
+  <title>Brew Timer — BrewBuddy</title>
+  <link rel="canonical" href="https://www.silaseromosele.com/brew.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="BrewBuddy">
+  <meta property="og:title" content="Free Tea Brew Timer — BrewBuddy">
+  <meta property="og:description" content="The right water temperature, leaf amount and steep time for green, black, oolong, white, herbal tea and more, with a built-in timer.">
+  <meta property="og:url" content="https://www.silaseromosele.com/brew.html">
+  <meta property="og:image" content="https://www.silaseromosele.com/images/hiware%20teapot-%20clear%20view%20electric%20kettle.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .brew { display: grid; grid-template-columns: 1fr 1.1fr; gap: 36px; align-items: start; padding-bottom: 72px; }
+    .tea-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 10px; }
+    .tea {
+      border: 1.5px solid var(--line); background: var(--paper); border-radius: var(--r); padding: 12px; cursor: pointer;
+      text-align: left; display: grid; gap: 4px; transition: .2s; min-height: 44px;
+    }
+    .tea:hover { border-color: var(--leaf-2); }
+    .tea[aria-pressed="true"] { border-color: var(--leaf); background: var(--leaf-3); }
+    .tea .sw { width: 22px; height: 22px; border-radius: 50%; box-shadow: inset 0 -3px 0 rgba(0,0,0,.12); }
+    .tea strong { font-size: .95rem; }
+    .tea span { font-size: .78rem; color: var(--muted); }
+    .facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 18px 0; }
+    .fact { background: var(--paper); border: 1px solid var(--line); border-radius: var(--r); padding: 12px 14px; }
+    .fact b { display: block; font-family: var(--serif); font-size: 1.5rem; line-height: 1.1; white-space: nowrap; }
+    .fact span { font-size: .78rem; color: var(--muted); }
+    .ctrl-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 14px 0; flex-wrap: wrap; }
+    .seg { display: inline-flex; border: 1.5px solid var(--line); border-radius: 999px; overflow: hidden; background: #fff; }
+    .seg button { border: 0; background: none; padding: .5em 1em; cursor: pointer; font-weight: 600; min-height: 40px; }
+    .seg button[aria-pressed="true"] { background: var(--leaf); color: #fff; }
+    .timer-card { position: sticky; top: 88px; background: var(--paper); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 28px; text-align: center; }
+    .ring { position: relative; width: min(320px, 100%); aspect-ratio: 1; margin: 0 auto 18px; }
+    .ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+    .ring .track { stroke: var(--line); }
+    .ring .prog { transition: stroke-dashoffset .25s linear, stroke .4s; }
+    .ring .readout { position: absolute; inset: 0; display: grid; place-content: center; gap: 4px; }
+    .ring .time { font-family: var(--serif); font-size: clamp(3rem, 9vw, 4.4rem); line-height: 1; font-variant-numeric: tabular-nums; }
+    .ring .state { color: var(--muted); font-size: .9rem; }
+    .timer-btns { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+    .done-flash { animation: flash 1s ease-in-out 3; }
+    @keyframes flash { 50% { background: var(--leaf-3); } }
+    .tip { margin-top: 18px; text-align: left; padding: 14px; border-radius: var(--r); background: var(--leaf-3); color: var(--leaf); font-size: .9rem; }
+    .rec { display: flex; gap: 12px; align-items: center; text-align: left; margin-top: 14px; padding: 10px; border: 1px solid var(--line); border-radius: var(--r); text-decoration: none; color: var(--ink); background: #fff; }
+    .rec .thumb { width: 56px; height: 56px; border-radius: 10px; overflow: hidden; flex: none; }
+    @media (max-width: 860px) { .brew { grid-template-columns: 1fr; } .timer-card { position: static; } }
+    @media (max-width: 420px) { .facts { grid-template-columns: 1fr 1fr; } }
+  </style>
+</head>
+<body data-page="brew">
+  <div id="site-header"></div>
+
+  <main id="main" class="wrap">
+    <div class="page-head">
+      <div class="crumbs"><a href="index.html">Home</a> / Brew Timer</div>
+      <h1>Brew the perfect cup</h1>
+      <p class="muted">Pick your tea for the right water temperature, leaf amount and steep time, then start the timer. We'll chime when it's ready.</p>
+    </div>
+
+    <div class="brew">
+      <section aria-label="Brew settings">
+        <h2 style="font-size:1.2rem">1. Choose your tea</h2>
+        <div class="tea-grid" id="teas" role="group" aria-label="Tea type"></div>
+
+        <h2 style="font-size:1.2rem;margin-top:26px">2. Adjust to taste</h2>
+        <div class="ctrl-row">
+          <span class="small" style="font-weight:600">Strength</span>
+          <div class="seg" id="strength" role="group" aria-label="Strength">
+            <button type="button" data-s="0">Light</button><button type="button" data-s="1">Medium</button><button type="button" data-s="2">Strong</button>
+          </div>
+        </div>
+        <div class="ctrl-row">
+          <span class="small" style="font-weight:600">Cups (8 oz each)</span>
+          <div class="qty lg" role="group" aria-label="Cups">
+            <button type="button" id="cDec" aria-label="Fewer cups">−</button>
+            <input type="number" id="cups" min="1" max="12" value="1" aria-label="Cups">
+            <button type="button" id="cInc" aria-label="More cups">+</button>
+          </div>
+        </div>
+        <div class="ctrl-row">
+          <span class="small" style="font-weight:600">Temperature unit</span>
+          <div class="seg" id="unit" role="group" aria-label="Temperature unit">
+            <button type="button" data-u="F">°F</button><button type="button" data-u="C">°C</button>
+          </div>
+        </div>
+
+        <div class="facts" aria-live="polite">
+          <div class="fact"><b id="fTemp"></b><span>Water temperature</span></div>
+          <div class="fact"><b id="fLeaf"></b><span>Loose leaf</span></div>
+          <div class="fact"><b id="fTime"></b><span>Steep time</span></div>
+        </div>
+        <p class="small muted" id="resteep"></p>
+      </section>
+
+      <section class="timer-card" id="timerCard" aria-label="Timer">
+        <div class="ring">
+          <svg viewBox="0 0 200 200" aria-hidden="true">
+            <circle class="track" cx="100" cy="100" r="88" fill="none" stroke-width="12"/>
+            <circle class="prog" id="prog" cx="100" cy="100" r="88" fill="none" stroke-width="12" stroke-linecap="round"/>
+          </svg>
+          <div class="readout"><div class="time" id="time" role="timer" aria-live="off">3:00</div><div class="state" id="state">Ready when you are</div></div>
+        </div>
+        <div class="timer-btns">
+          <button class="btn btn-primary btn-lg" id="startBtn" type="button">Start steeping</button>
+          <button class="btn btn-ghost" id="plusBtn" type="button">+30 s</button>
+          <button class="btn btn-ghost" id="resetBtn" type="button">Reset</button>
+        </div>
+        <p class="small muted" style="margin:10px 0 0">Tip: press <kbd>Space</kbd> to start or pause.</p>
+        <div class="tip" id="tip"></div>
+        <a class="rec" id="rec"></a>
+      </section>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/layout.js"></script>
+  <script>
+    BB.page = function () {
+      const $ = BB.$;
+      // Steeping guidance (general guidelines; adjust to the tea you buy)
+      const TEAS = [
+        { id: "green", name: "Green", c: 80, g: 2.5, t: [120, 150, 180], color: "#9cbf5a", tip: "Too-hot water makes green tea bitter. Let a boiled kettle rest 2–3 minutes first.", rec: "classic-brew-orb", resteep: "Re-steep 2–3 times, adding 30 s each time." },
+        { id: "white", name: "White", c: 85, g: 3, t: [180, 240, 300], color: "#e6d7a8", tip: "White tea is forgiving. Longer steeps bring out honeyed sweetness.", rec: "brass-teapot-infuser", resteep: "Re-steep 2–3 times, adding 1 min each time." },
+        { id: "oolong", name: "Oolong", c: 90, g: 3, t: [180, 240, 300], color: "#c9973d", tip: "Rolled oolongs unfurl a lot. Give them room in a basket rather than a small ball.", rec: "drop-in-basket", resteep: "Oolong shines on re-steeps: 4–6 infusions." },
+        { id: "black", name: "Black", c: 96, g: 2.5, t: [180, 240, 300], color: "#8a4b2a", tip: "Use water just off the boil. Add milk after steeping, not before.", rec: "drop-in-basket", resteep: "Best on the first steep; a second is lighter." },
+        { id: "puerh", name: "Pu-erh", c: 99, g: 4, t: [120, 180, 240], color: "#5a3424", tip: "Rinse the leaves with hot water for 10 s and pour it away before the first steep.", rec: "press-iron-infuser", resteep: "Re-steep 5+ times, adding 30 s each time." },
+        { id: "herbal", name: "Herbal", c: 100, g: 2, t: [300, 360, 420], color: "#c25a6b", tip: "Herbal infusions can't over-steep bitterly. Go long for full flavour.", rec: "steeping-tower", resteep: "Usually one long steep." },
+        { id: "rooibos", name: "Rooibos", c: 100, g: 2.5, t: [300, 360, 420], color: "#b5522f", tip: "Rooibos is fine and dusty. A tight mesh keeps it out of your cup.", rec: "classic-brew-orb", resteep: "Usually one long steep." },
+        { id: "iced", name: "Cold brew", c: 4, g: 4, t: [6 * 3600, 8 * 3600, 12 * 3600], color: "#6fa3b8", tip: "Steep in cold water in the fridge. Smooth and never bitter.", rec: "steeping-tower", resteep: "Strain and keep refrigerated up to 3 days." }
+      ];
+
+      const saved = BB.store.get("brew", {});
+      const st = { tea: saved.tea || "green", s: saved.s ?? 1, cups: saved.cups || 1, unit: saved.unit || "F" };
+      const tea = () => TEAS.find((x) => x.id === st.tea) || TEAS[0];
+      const fmt = (sec) => sec >= 3600 ? `${Math.floor(sec / 3600)}h ${String(Math.floor((sec % 3600) / 60)).padStart(2, "0")}m` : `${Math.floor(sec / 60)}:${String(Math.floor(sec % 60)).padStart(2, "0")}`;
+      const temp = (c) => st.unit === "C" ? `${c}°C` : `${Math.round(c * 9 / 5 + 32)}°F`;
+
+      $("#teas").innerHTML = TEAS.map((t) => `<button type="button" class="tea" data-tea="${t.id}"><span class="sw" style="background:${t.color}"></span><strong>${t.name}</strong><span>${temp(t.c)} · ${fmt(t.t[1])}</span></button>`).join("");
+
+      /* ---------- timer ---------- */
+      const R = 88, C = 2 * Math.PI * R;
+      const prog = $("#prog");
+      prog.style.strokeDasharray = C;
+      let total = 0, left = 0, running = false, endAt = 0, tick = null, audio = null;
+
+      function settings() {
+        const t = tea();
+        BB.store.set("brew", st);
+        BB.$$(".tea").forEach((b) => b.setAttribute("aria-pressed", b.dataset.tea === st.tea));
+        BB.$$("#strength button").forEach((b) => b.setAttribute("aria-pressed", +b.dataset.s === st.s));
+        BB.$$("#unit button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.u === st.unit));
+        BB.$$(".tea").forEach((b, i) => { b.querySelector("span:last-child").textContent = `${temp(TEAS[i].c)} · ${fmt(TEAS[i].t[1])}`; });
+        $("#cups").value = st.cups;
+        $("#fTemp").textContent = temp(t.c);
+        $("#fLeaf").textContent = `${(t.g * st.cups).toFixed(1).replace(/\.0$/, "")} g`;
+        $("#fTime").textContent = fmt(t.t[st.s]);
+        $("#resteep").textContent = t.resteep;
+        $("#tip").innerHTML = `<strong>${t.name} tip:</strong> ${t.tip}`;
+        const p = BB.getProduct(t.rec);
+        const rec = $("#rec");
+        rec.href = `product.html?id=${p.id}`;
+        rec.innerHTML = `<span class="thumb">${BB.art(p, 0)}</span><span><span class="small muted">Recommended for ${t.name.toLowerCase()} tea</span><br><strong>${BB.esc(p.short)}</strong> · ${BB.money(p.price)}</span>`;
+        prog.style.stroke = t.color;
+        if (!running) { total = left = t.t[st.s]; draw("Ready when you are"); }
+      }
+
+      function draw(stateText) {
+        $("#time").textContent = fmt(Math.max(0, Math.ceil(left)));
+        prog.style.strokeDashoffset = C * (1 - (total ? left / total : 0));
+        if (stateText) $("#state").textContent = stateText;
+        document.title = running ? `${fmt(Math.ceil(left))} · ${tea().name} — BrewBuddy` : "Brew Timer — BrewBuddy";
+      }
+
+      function chime() {
+        try {
+          const ctx = audio;
+          if (!ctx) return;
+          [0, 0.35, 0.7].forEach((d, i) => {
+            const o = ctx.createOscillator(), g = ctx.createGain();
+            o.type = "sine"; o.frequency.value = [880, 1108.7, 1318.5][i];
+            g.gain.setValueAtTime(0.0001, ctx.currentTime + d);
+            g.gain.exponentialRampToValueAtTime(0.25, ctx.currentTime + d + 0.02);
+            g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + d + 1.2);
+            o.connect(g).connect(ctx.destination);
+            o.start(ctx.currentTime + d); o.stop(ctx.currentTime + d + 1.3);
+          });
+        } catch (e) { /* audio unavailable */ }
+        if (navigator.vibrate) navigator.vibrate([200, 100, 200]);
+      }
+
+      function loop() {
+        left = (endAt - Date.now()) / 1000; // wall-clock based, so it stays accurate in background tabs
+        if (left <= 0) {
+          left = 0; running = false; clearInterval(tick);
+          draw("Your tea is ready — enjoy!");
+          $("#startBtn").textContent = "Brew again";
+          $("#timerCard").classList.remove("done-flash"); void $("#timerCard").offsetWidth; $("#timerCard").classList.add("done-flash");
+          $("#time").setAttribute("aria-live", "assertive");
+          chime();
+          BB.toast(`🍵 Your ${tea().name.toLowerCase()} tea is ready!`);
+          return;
+        }
+        draw();
+      }
+
+      function start() {
+        // Audio must be unlocked from a user gesture
+        if (!audio) { try { audio = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { audio = null; } }
+        if (audio && audio.state === "suspended") audio.resume();
+        if (left <= 0) left = total;
+        running = true;
+        endAt = Date.now() + left * 1000;
+        $("#time").setAttribute("aria-live", "off");
+        $("#startBtn").textContent = "Pause";
+        draw("Steeping…");
+        clearInterval(tick);
+        tick = setInterval(loop, 250);
+      }
+      function pause() {
+        running = false; clearInterval(tick);
+        $("#startBtn").textContent = "Resume";
+        draw("Paused");
+      }
+      function reset() {
+        running = false; clearInterval(tick);
+        total = left = tea().t[st.s];
+        $("#startBtn").textContent = "Start steeping";
+        draw("Ready when you are");
+      }
+
+      $("#startBtn").addEventListener("click", () => (running ? pause() : start()));
+      $("#resetBtn").addEventListener("click", reset);
+      $("#plusBtn").addEventListener("click", () => {
+        left += 30; total = Math.max(total, left);
+        if (running) endAt += 30000;
+        draw();
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.code === "Space" && !e.target.closest("input, textarea, select, button, a")) { e.preventDefault(); running ? pause() : start(); }
+      });
+
+      $("#teas").addEventListener("click", (e) => { const b = e.target.closest("[data-tea]"); if (b) { st.tea = b.dataset.tea; reset(); settings(); } });
+      $("#strength").addEventListener("click", (e) => { const b = e.target.closest("[data-s]"); if (b) { st.s = +b.dataset.s; reset(); settings(); } });
+      $("#unit").addEventListener("click", (e) => { const b = e.target.closest("[data-u]"); if (b) { st.unit = b.dataset.u; settings(); } });
+      const setCups = (n) => { st.cups = Math.max(1, Math.min(12, Math.floor(n) || 1)); settings(); };
+      $("#cDec").addEventListener("click", () => setCups(st.cups - 1));
+      $("#cInc").addEventListener("click", () => setCups(st.cups + 1));
+      $("#cups").addEventListener("change", (e) => setCups(+e.target.value));
+
+      // Deep link: brew.html?tea=oolong
+      const q = BB.qs("tea");
+      if (q && TEAS.some((t) => t.id === q)) st.tea = q;
+      settings();
+    };
+  </script>
+</body>
+</html>
